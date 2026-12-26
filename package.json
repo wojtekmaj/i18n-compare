@@ -42,5 +42,5 @@
   "resolutions": {
     "glob@^7.1.6": "^14.0.6"
   },
-  "packageManager": "yarn@4.17.1"
+  "packageManager": "yarn@4.19.0"
 }
