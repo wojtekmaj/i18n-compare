@@ -4,27 +4,23 @@ import { wrapper } from './NewSource.module.css';
 
 import TextSource from './Comparison/TextSource.js';
 
+import { buildNewSource } from './utils/compare.js';
 import parse from './utils/parse.js';
 
-type Data = Record<string, string>;
+import type { TranslationObject } from './utils/compare.js';
 
 function getNewSource({
   leftData,
   rightData,
 }: {
-  leftData?: Data | null;
-  rightData?: Data | null;
+  leftData?: TranslationObject | null;
+  rightData?: TranslationObject | null;
 }) {
   if (!leftData || !rightData) {
     return '';
   }
 
-  const newSource: Data = {};
-  for (const key of Object.keys(leftData)) {
-    newSource[key] = (key in rightData && rightData[key]) || '<missing>';
-  }
-
-  return JSON.stringify(newSource, null, 2);
+  return JSON.stringify(buildNewSource(leftData, rightData), null, 2);
 }
 
 type NewSourceProps = {
