@@ -7,6 +7,7 @@ import Preview from './Comparison/Preview.js';
 import Section from './Comparison/Section.js';
 import TextSource from './Comparison/TextSource.js';
 
+import { compareTranslations } from './utils/compare.js';
 import parse from './utils/parse.js';
 
 type DiffData = {
@@ -51,14 +52,7 @@ export default function Comparison({ left, right }: ComparisonProps) {
       return {};
     }
 
-    const extraKeys = Object.keys(rightData).filter((rightKey) => !(rightKey in leftData));
-
-    const missingKeys = Object.keys(leftData).filter((leftKey) => !(leftKey in rightData));
-
-    return {
-      extraKeys,
-      missingKeys,
-    };
+    return compareTranslations(leftData, rightData);
   }, [leftData, rightData]);
 
   const textSource = getTextSource({ diffData });
